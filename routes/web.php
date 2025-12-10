@@ -6,12 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SubscribeController;
 use App\Models\Movie;
-use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [MovieController::class,'index']);
 
 Route::get('/home', [MovieController::class,'index'])->name('home');
 Route::get('/movies',[MovieController::class,'all'])->name('movies.index');
@@ -27,3 +24,10 @@ Route::get('/subscribe/plans',[SubscribeController::class,'showPlans'])->name('s
 Route::get('/subscribe/plan/{plan}',[SubscribeController::class,'checkoutPlan'])->name('subscribe.checkout');
 Route::post('/subscribe/checkout',[SubscribeController::class,'processCheckout'])->name('subscribe.process');
 Route::get('/subscribe/success',[SubscribeController::class,'showSuccess'])->name('subscribe.success');
+
+Route::get('/test-expired' ,function () {
+    $memberships = \App\Models\Membership::find(1);
+    event(new \App\Events\MembershipHasExpired($memberships));
+
+    return 'Event Fired';
+});

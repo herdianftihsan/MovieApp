@@ -15,6 +15,10 @@ class Membership extends Model
         'active',
     ];
 
+   protected $casts = [
+    'end_date' => 'date',
+];
+
 
     public function plan()
     {
