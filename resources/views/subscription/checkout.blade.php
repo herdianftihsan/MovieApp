@@ -43,11 +43,9 @@
             </label>
         </div>
 
-        <form action="{{ route('subscribe.process') }}" method="POST">
+        <form action="#" method="POST">
                 @csrf
-                <input type="hidden" name="plan_id" value="{{ $plan->id }}">
-                <input type="hidden" name="total_payment" value="{{ $plan->price * 0.12 }}">
-                <button type="submit" class="w-100 btn btn-green">Continue</button>
+                <button type="submit" class="w-100 btn btn-green" id="pay-button">Continue</button>
 </form>
     </div>
 </div>
@@ -65,7 +63,7 @@
                 onSuccess: async function(result) {
                     try {
                         // Kirim request untuk register device
-                        const response = await fetch('/transaction/success', {
+                        const response = await fetch('/subscribe/success', {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
@@ -111,7 +109,7 @@
         e.preventDefault();
 
         try {
-            const response = await fetch('/transaction/checkout', {
+            const response = await fetch('/checkout', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
